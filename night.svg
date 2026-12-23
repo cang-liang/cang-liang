@@ -35,6 +35,6 @@
       <text x="23" y="36" fill="#eef7ff" font-size="24" font-weight="bold">cang-liang</text>
       <text x="24" y="58" fill="#9bbedd" font-size="13" font-weight="500">GitHub since Nov 2024</text>
     </g>
-    <g id="stats" fill="white" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif"><rect y="164" width="360" height="46" fill="#183554"/><text x="180" y="184" font-size="17" font-weight="600">3</text><text x="180" y="201" font-size="12" fill="#b5d5ed">Repos</text></g>
+    <g id="stats" fill="white" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif"><rect y="164" width="360" height="46" fill="#183554"/><text x="90" y="184" font-size="17" font-weight="600">3</text><text x="90" y="201" font-size="12" fill="#b5d5ed">Repos</text><text x="270" y="184" font-size="17" font-weight="600">2</text><text x="270" y="201" font-size="12" fill="#b5d5ed">Commits / yr</text></g>
   </g>
 </svg>
