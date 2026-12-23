@@ -1,0 +1,33 @@
+name: Refresh profile
+on:
+  schedule:
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency:
+  group: profile
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'cang-liang/cang-liang'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Generate public profile
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BLOG_FEED_URL: ${{ vars.BLOG_FEED_URL }}
+          WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}
+        run: python3 update.py
+      - name: Publish changes
+        run: |
+          git add README.md day.svg night.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public GitHub profile'
+          git push
